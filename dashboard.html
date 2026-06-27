@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maison — Admin Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+
+  <!-- ═══════════════════════════════
+       LOGIN SCREEN
+  ═══════════════════════════════ -->
+  <div class="login-screen" id="loginScreen">
+    <div class="login-card">
+      <div class="login-brand">
+        <span class="login-logo">Maison</span>
+        <span class="login-sub">Restaurant Dashboard</span>
+      </div>
+      <p class="login-desc">Sign in to manage your restaurant content, menus, and settings.</p>
+      <div class="form-group">
+        <label for="loginPassword">Password</label>
+        <input type="password" id="loginPassword" placeholder="Enter your dashboard password" autocomplete="current-password">
+      </div>
+      <div class="login-error" id="loginError">Incorrect password. Please try again.</div>
+      <button class="btn btn--primary btn--full" id="loginBtn">Sign In</button>
+      <p class="login-hint">Default password: <code>maison2025</code> — change this after first login.</p>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════
+       DASHBOARD SHELL
+  ═══════════════════════════════ -->
+  <div class="dash" id="dashboard" style="display:none">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar__brand">
+        <span class="sidebar__logo">Maison</span>
+        <span class="sidebar__tag">Admin</span>
+      </div>
+
+      <nav class="sidebar__nav">
+        <button class="sidebar__item active" data-panel="overview">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          Overview
+        </button>
+        <button class="sidebar__item" data-panel="menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+          Menu Manager
+        </button>
+        <button class="sidebar__item" data-panel="content">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+          Page Content
+        </button>
+        <button class="sidebar__item" data-panel="hours">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg>
+          Hours & Contact
+        </button>
+        <button class="sidebar__item" data-panel="gallery">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+          Gallery
+        </button>
+        <button class="sidebar__item" data-panel="settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+          Settings
+        </button>
+      </nav>
+
+      <div class="sidebar__footer">
+        <a href="index.html" target="_blank" class="sidebar__preview-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>
+          View Live Site
+        </a>
+        <button class="sidebar__logout" id="logoutBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+          Sign Out
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="dash__main">
+
+      <!-- TOP BAR -->
+      <header class="topbar">
+        <div class="topbar__left">
+          <button class="topbar__burger" id="sidebarToggle" aria-label="Toggle sidebar">
+            <span></span><span></span><span></span>
+          </button>
+          <div class="topbar__breadcrumb" id="topbarBreadcrumb">Overview</div>
+        </div>
+        <div class="topbar__right">
+          <div class="topbar__save-indicator" id="saveIndicator"></div>
+          <button class="btn btn--primary" id="globalSaveBtn">Save Changes</button>
+        </div>
+      </header>
+
+      <!-- TOAST NOTIFICATION -->
+      <div class="toast" id="toast"></div>
+
+      <!-- ── PANEL: OVERVIEW ── -->
+      <section class="panel active" id="panel-overview">
+        <div class="panel__header">
+          <h1>Welcome back</h1>
+          <p>Here's a snapshot of your restaurant dashboard.</p>
+        </div>
+        <div class="overview__stats">
+          <div class="stat-card">
+            <span class="stat-card__icon">🍽️</span>
+            <div>
+              <span class="stat-card__num" id="statMenuItems">0</span>
+              <span class="stat-card__label">Menu Items</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <span class="stat-card__icon">📂</span>
+            <div>
+              <span class="stat-card__num" id="statCategories">0</span>
+              <span class="stat-card__label">Categories</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <span class="stat-card__icon">🖼️</span>
+            <div>
+              <span class="stat-card__num" id="statGallery">0</span>
+              <span class="stat-card__label">Gallery Images</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <span class="stat-card__icon">✦</span>
+            <div>
+              <span class="stat-card__num" id="statFeatured">0</span>
+              <span class="stat-card__label">Featured Items</span>
+            </div>
+          </div>
+        </div>
+        <div class="overview__quick">
+          <h2>Quick Actions</h2>
+          <div class="quick-actions">
+            <button class="quick-card" data-panel="menu" data-action="add">
+              <span>＋</span>
+              <strong>Add Menu Item</strong>
+              <p>Add a new dish to your menu</p>
+            </button>
+            <button class="quick-card" data-panel="content" data-action="">
+              <span>✏️</span>
+              <strong>Edit Hero Text</strong>
+              <p>Update your homepage headline</p>
+            </button>
+            <button class="quick-card" data-panel="hours" data-action="">
+              <span>🕐</span>
+              <strong>Update Hours</strong>
+              <p>Change opening times</p>
+            </button>
+            <button class="quick-card" data-panel="gallery" data-action="">
+              <span>🖼️</span>
+              <strong>Manage Gallery</strong>
+              <p>Add or remove gallery photos</p>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── PANEL: MENU MANAGER ── -->
+      <section class="panel" id="panel-menu">
+        <div class="panel__header">
+          <div>
+            <h1>Menu Manager</h1>
+            <p>Add, edit, and organise your menu items and categories.</p>
+          </div>
+          <button class="btn btn--primary" id="addMenuItemBtn">＋ Add Item</button>
+        </div>
+
+        <!-- Category tabs -->
+        <div class="menu-cats" id="menuCatTabs">
+          <button class="cat-tab active" data-cat="all">All Items</button>
+        </div>
+
+        <!-- Menu items grid -->
+        <div class="menu-items-grid" id="menuItemsGrid">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- ADD / EDIT MODAL -->
+        <div class="modal-overlay" id="menuModal" style="display:none">
+          <div class="modal">
+            <div class="modal__header">
+              <h2 id="modalTitle">Add Menu Item</h2>
+              <button class="modal__close" id="modalClose">✕</button>
+            </div>
+            <div class="modal__body">
+              <div class="modal__form-grid">
+                <div class="form-group">
+                  <label>Item Name *</label>
+                  <input type="text" id="itemName" placeholder="e.g. Braised Lamb Shank">
+                </div>
+                <div class="form-group">
+                  <label>Price *</label>
+                  <input type="text" id="itemPrice" placeholder="e.g. 195 ETB">
+                </div>
+                <div class="form-group modal__form-full">
+                  <label>Description *</label>
+                  <textarea id="itemDesc" rows="3" placeholder="Short description of the dish…"></textarea>
+                </div>
+                <div class="form-group">
+                  <label>Category *</label>
+                  <select id="itemCat">
+                    <option value="starters">Starters</option>
+                    <option value="mains">Mains</option>
+                    <option value="desserts">Desserts</option>
+                    <option value="drinks">Drinks</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>Dietary Tag</label>
+                  <select id="itemTag">
+                    <option value="">None</option>
+                    <option value="Vegan">Vegan</option>
+                    <option value="Vegetarian">Vegetarian</option>
+                    <option value="Gluten Free">Gluten Free</option>
+                    <option value="Dairy Free">Dairy Free</option>
+                    <option value="Halal">Halal</option>
+                  </select>
+                </div>
+                <div class="form-group modal__form-full">
+                  <label>Image URL</label>
+                  <input type="url" id="itemImg" placeholder="https://… (paste any image URL)">
+                  <span class="form-hint">Paste a URL from Unsplash, Cloudinary, or your own host.</span>
+                </div>
+                <div class="form-group modal__form-full">
+                  <label class="toggle-label">
+                    <input type="checkbox" id="itemFeatured" class="toggle-input">
+                    <span class="toggle-track"></span>
+                    Mark as Chef's Choice / Featured
+                  </label>
+                </div>
+                <div class="form-group modal__form-full">
+                  <label class="toggle-label">
+                    <input type="checkbox" id="itemSoldOut" class="toggle-input">
+                    <span class="toggle-track"></span>
+                    Mark as Sold Out
+                  </label>
+                </div>
+              </div>
+            </div>
+            <div class="modal__footer">
+              <button class="btn btn--ghost" id="modalCancel">Cancel</button>
+              <button class="btn btn--primary" id="modalSave">Save Item</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- DELETE CONFIRM MODAL -->
+        <div class="modal-overlay" id="deleteModal" style="display:none">
+          <div class="modal modal--sm">
+            <div class="modal__header">
+              <h2>Delete Item?</h2>
+              <button class="modal__close" id="deleteModalClose">✕</button>
+            </div>
+            <div class="modal__body">
+              <p style="color:var(--clr-muted)">This will permanently remove "<strong id="deleteItemName"></strong>" from your menu. This action cannot be undone.</p>
+            </div>
+            <div class="modal__footer">
+              <button class="btn btn--ghost" id="deleteCancelBtn">Cancel</button>
+              <button class="btn btn--danger" id="deleteConfirmBtn">Delete Item</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── PANEL: PAGE CONTENT ── -->
+      <section class="panel" id="panel-content">
+        <div class="panel__header">
+          <div>
+            <h1>Page Content</h1>
+            <p>Edit your homepage headline, about section, and offers.</p>
+          </div>
+        </div>
+        <div class="content-editor">
+
+          <div class="editor-block">
+            <h3 class="editor-block__title">Hero Section</h3>
+            <div class="editor-block__body">
+              <div class="form-group">
+                <label>Eyebrow Text <span class="form-hint-inline">(small text above headline)</span></label>
+                <input type="text" id="heroEyebrow" placeholder="e.g. Seasonal Tasting Menu">
+              </div>
+              <div class="form-group">
+                <label>Main Headline</label>
+                <input type="text" id="heroHeadline" placeholder="e.g. Where Every Plate Tells a Story">
+              </div>
+              <div class="form-group">
+                <label>Subtext</label>
+                <textarea id="heroSub" rows="3" placeholder="Short description beneath the headline…"></textarea>
+              </div>
+              <div class="form-group">
+                <label>Primary Button Text</label>
+                <input type="text" id="heroBtnPrimary" placeholder="e.g. Reserve Tonight">
+              </div>
+              <div class="form-group">
+                <label>Secondary Button Text</label>
+                <input type="text" id="heroBtnSecondary" placeholder="e.g. Explore Menu">
+              </div>
+            </div>
+          </div>
+
+          <div class="editor-block">
+            <h3 class="editor-block__title">About Section</h3>
+            <div class="editor-block__body">
+              <div class="form-group">
+                <label>Section Heading</label>
+                <input type="text" id="aboutHeading" placeholder="e.g. A kitchen born from tradition">
+              </div>
+              <div class="form-group">
+                <label>First Paragraph</label>
+                <textarea id="aboutPara1" rows="4" placeholder="Your restaurant's story…"></textarea>
+              </div>
+              <div class="form-group">
+                <label>Second Paragraph</label>
+                <textarea id="aboutPara2" rows="4" placeholder="Continue the story…"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <div class="editor-block">
+            <h3 class="editor-block__title">Special Offer / Chef's Table</h3>
+            <div class="editor-block__body">
+              <div class="form-group">
+                <label>Offer Title</label>
+                <input type="text" id="offerTitle" placeholder="e.g. The Chef's Table Experience">
+              </div>
+              <div class="form-group">
+                <label>Offer Description</label>
+                <textarea id="offerDesc" rows="3" placeholder="Describe the special offer…"></textarea>
+              </div>
+              <div class="form-group">
+                <label>Price / Note</label>
+                <input type="text" id="offerPrice" placeholder="e.g. 450 ETB per person · Tuesdays & Thursdays only">
+              </div>
+              <div class="form-group">
+                <label>Button Text</label>
+                <input type="text" id="offerBtn" placeholder="e.g. Book the Chef's Table">
+              </div>
+            </div>
+          </div>
+
+          <div class="editor-block">
+            <h3 class="editor-block__title">Testimonials</h3>
+            <div class="editor-block__body" id="testimonialsEditor">
+              <!-- Populated by JS -->
+            </div>
+            <button class="btn btn--ghost btn--sm" id="addTestimonialBtn">＋ Add Testimonial</button>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ── PANEL: HOURS & CONTACT ── -->
+      <section class="panel" id="panel-hours">
+        <div class="panel__header">
+          <div>
+            <h1>Hours & Contact</h1>
+            <p>Update your opening times, address, and social media links.</p>
+          </div>
+        </div>
+        <div class="content-editor">
+
+          <div class="editor-block">
+            <h3 class="editor-block__title">Opening Hours</h3>
+            <div class="editor-block__body" id="hoursEditor">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <div class="editor-block">
+            <h3 class="editor-block__title">Contact Information</h3>
+            <div class="editor-block__body">
+              <div class="form-group">
+                <label>Phone Number</label>
+                <input type="tel" id="contactPhone" placeholder="+251 911 000 000">
+              </div>
+              <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" id="contactEmail" placeholder="hello@maisonaa.com">
+              </div>
+              <div class="form-group">
+                <label>Street Address</label>
+                <input type="text" id="contactAddr1" placeholder="Bole Road, Friendship Building 4th Floor">
+              </div>
+              <div class="form-group">
+                <label>City & Country</label>
+                <input type="text" id="contactAddr2" placeholder="Addis Ababa, Ethiopia">
+              </div>
+            </div>
+          </div>
+
+          <div class="editor-block">
+            <h3 class="editor-block__title">Social Media Links</h3>
+            <div class="editor-block__body">
+              <div class="form-group">
+                <label>Instagram URL</label>
+                <input type="url" id="socialIG" placeholder="https://instagram.com/yourrestaurant">
+              </div>
+              <div class="form-group">
+                <label>Facebook URL</label>
+                <input type="url" id="socialFB" placeholder="https://facebook.com/yourrestaurant">
+              </div>
+              <div class="form-group">
+                <label>TripAdvisor URL</label>
+                <input type="url" id="socialTA" placeholder="https://tripadvisor.com/…">
+              </div>
+            </div>
+          </div>
+
+          <div class="editor-block">
+            <h3 class="editor-block__title">Reservation Info</h3>
+            <div class="editor-block__body">
+              <div class="form-group">
+                <label>Reservation Note <span class="form-hint-inline">(shown below the form)</span></label>
+                <textarea id="reserveNote" rows="2" placeholder="e.g. We'll confirm your reservation within 2 hours."></textarea>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ── PANEL: GALLERY ── -->
+      <section class="panel" id="panel-gallery">
+        <div class="panel__header">
+          <div>
+            <h1>Gallery</h1>
+            <p>Add or remove photos shown in your website gallery section.</p>
+          </div>
+          <button class="btn btn--primary" id="addGalleryBtn">＋ Add Photo</button>
+        </div>
+
+        <div class="gallery-manager" id="galleryGrid">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Add Photo Modal -->
+        <div class="modal-overlay" id="galleryModal" style="display:none">
+          <div class="modal modal--sm">
+            <div class="modal__header">
+              <h2>Add Gallery Photo</h2>
+              <button class="modal__close" id="galleryModalClose">✕</button>
+            </div>
+            <div class="modal__body">
+              <div class="form-group">
+                <label>Image URL *</label>
+                <input type="url" id="galleryImgUrl" placeholder="https://images.unsplash.com/…">
+                <span class="form-hint">Paste any publicly accessible image URL.</span>
+              </div>
+              <div class="form-group">
+                <label>Alt Text / Caption *</label>
+                <input type="text" id="galleryImgAlt" placeholder="e.g. Maison dining room at night">
+              </div>
+              <div class="gallery-preview-wrap" id="galleryPreviewWrap" style="display:none">
+                <img id="galleryPreviewImg" src="" alt="" style="width:100%;border-radius:4px;margin-top:1rem;max-height:200px;object-fit:cover;">
+              </div>
+            </div>
+            <div class="modal__footer">
+              <button class="btn btn--ghost" id="galleryModalCancel">Cancel</button>
+              <button class="btn btn--primary" id="galleryModalSave">Add Photo</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── PANEL: SETTINGS ── -->
+      <section class="panel" id="panel-settings">
+        <div class="panel__header">
+          <div>
+            <h1>Settings</h1>
+            <p>Configure your dashboard password and restaurant branding.</p>
+          </div>
+        </div>
+        <div class="content-editor">
+
+          <div class="editor-block">
+            <h3 class="editor-block__title">Restaurant Branding</h3>
+            <div class="editor-block__body">
+              <div class="form-group">
+                <label>Restaurant Name</label>
+                <input type="text" id="settingName" placeholder="e.g. Maison">
+              </div>
+              <div class="form-group">
+                <label>Tagline</label>
+                <input type="text" id="settingTagline" placeholder="e.g. Fine dining, grounded in place.">
+              </div>
+              <div class="form-group">
+                <label>Accent Colour</label>
+                <div class="colour-pick">
+                  <input type="color" id="settingAccent" value="#c9a84c">
+                  <span id="settingAccentHex">#c9a84c</span>
+                  <span class="form-hint-inline">Updates buttons, labels, and highlights site-wide.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="editor-block">
+            <h3 class="editor-block__title">Change Dashboard Password</h3>
+            <div class="editor-block__body">
+              <div class="form-group">
+                <label>Current Password</label>
+                <input type="password" id="currentPw" placeholder="Current password">
+              </div>
+              <div class="form-group">
+                <label>New Password</label>
+                <input type="password" id="newPw" placeholder="New password (min 8 characters)">
+              </div>
+              <div class="form-group">
+                <label>Confirm New Password</label>
+                <input type="password" id="confirmPw" placeholder="Repeat new password">
+              </div>
+              <button class="btn btn--primary" id="changePwBtn">Update Password</button>
+            </div>
+          </div>
+
+          <div class="editor-block editor-block--danger">
+            <h3 class="editor-block__title">Reset Dashboard Data</h3>
+            <div class="editor-block__body">
+              <p style="color:var(--clr-muted);font-size:0.875rem;margin-bottom:1rem;">This will reset all menu items, content, and settings back to the default demo data. This cannot be undone.</p>
+              <button class="btn btn--danger" id="resetDataBtn">Reset to Defaults</button>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

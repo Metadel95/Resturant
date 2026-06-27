@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maison — Fine Dining & Cuisine</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;1,8..60,300;1,8..60,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav" id="nav">
+    <div class="nav__logo">
+      <span class="nav__logo-text">Maison</span>
+      <span class="nav__logo-sub">Est. 2019</span>
+    </div>
+    <ul class="nav__links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#reserve" class="nav__cta">Reserve a Table</a>
+    <button class="nav__burger" aria-label="Open menu" id="burgerBtn">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobileMenu">
+    <button class="mobile-menu__close" id="mobileClose">✕</button>
+    <ul>
+      <li><a href="#about" class="mobile-menu__link">About</a></li>
+      <li><a href="#menu" class="mobile-menu__link">Menu</a></li>
+      <li><a href="#gallery" class="mobile-menu__link">Gallery</a></li>
+      <li><a href="#contact" class="mobile-menu__link">Contact</a></li>
+      <li><a href="#reserve" class="mobile-menu__link mobile-menu__link--cta">Reserve a Table</a></li>
+    </ul>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero__image-col">
+      <div class="hero__img-wrap" id="heroImgWrap">
+        <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=900&auto=format&fit=crop&q=80" alt="Elegant plated dish at Maison" class="hero__img">
+        <div class="hero__img-overlay"></div>
+      </div>
+      <div class="hero__badge">
+        <span class="hero__badge-inner">
+          <svg viewBox="0 0 100 100" class="hero__badge-ring"><path d="M 50,10 A 40,40 0 1,1 49.9999,10" fill="none" stroke="currentColor" stroke-width="0.8"/></svg>
+          <span class="hero__badge-text">Fine Dining · Since 2019 · Addis Ababa</span>
+        </span>
+      </div>
+    </div>
+    <div class="hero__content-col">
+      <p class="hero__eyebrow reveal-up">Seasonal Tasting Menu</p>
+      <h1 class="hero__headline">
+        <span class="hero__line reveal-clip">Where Every</span>
+        <span class="hero__line reveal-clip delay-1">Plate Tells a</span>
+        <span class="hero__line hero__line--accent reveal-clip delay-2">Story</span>
+      </h1>
+      <p class="hero__sub reveal-up delay-3">An intimate dining experience rooted in local tradition, elevated through the artistry of our kitchen. We source, we craft, we celebrate.</p>
+      <div class="hero__actions reveal-up delay-4">
+        <a href="#reserve" class="btn btn--primary">Reserve Tonight</a>
+        <a href="#menu" class="btn btn--ghost">Explore Menu</a>
+      </div>
+      <div class="hero__meta reveal-up delay-5">
+        <div class="hero__meta-item">
+          <span class="hero__meta-num">4.9</span>
+          <span class="hero__meta-label">Guest Rating</span>
+        </div>
+        <div class="hero__meta-sep">·</div>
+        <div class="hero__meta-item">
+          <span class="hero__meta-num">12</span>
+          <span class="hero__meta-label">Seasonal Dishes</span>
+        </div>
+        <div class="hero__meta-sep">·</div>
+        <div class="hero__meta-item">
+          <span class="hero__meta-num">6</span>
+          <span class="hero__meta-label">Years Running</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SIGNATURE TICKER — the "tape" element -->
+  <div class="ticker-wrap" aria-hidden="true">
+    <div class="ticker">
+      <div class="ticker__track" id="tickerTrack">
+        <span>Braised Lamb Shank · <em>195 ETB</em></span>
+        <span class="ticker__dot">✦</span>
+        <span>Seared Duck Breast · <em>220 ETB</em></span>
+        <span class="ticker__dot">✦</span>
+        <span>Truffle Risotto · <em>170 ETB</em></span>
+        <span class="ticker__dot">✦</span>
+        <span>Roasted Beetroot Salad · <em>110 ETB</em></span>
+        <span class="ticker__dot">✦</span>
+        <span>Slow-cooked Tilapia · <em>185 ETB</em></span>
+        <span class="ticker__dot">✦</span>
+        <span>Smoked Aubergine Dip · <em>90 ETB</em></span>
+        <span class="ticker__dot">✦</span>
+        <span>Dark Chocolate Fondant · <em>130 ETB</em></span>
+        <span class="ticker__dot">✦</span>
+        <span>Spiced Lamb Tagine · <em>210 ETB</em></span>
+        <span class="ticker__dot">✦</span>
+        <span>Garden Herb Soup · <em>95 ETB</em></span>
+        <span class="ticker__dot">✦</span>
+        <span>Honey Lavender Panna Cotta · <em>125 ETB</em></span>
+        <span class="ticker__dot">✦</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section class="about section" id="about">
+    <div class="about__grid">
+      <div class="about__images">
+        <div class="about__img-main fade-in">
+          <img src="https://images.unsplash.com/photo-1600565193348-f74bd3c7ccdf?w=700&auto=format&fit=crop&q=80" alt="Chef preparing food at Maison kitchen">
+        </div>
+        <div class="about__img-secondary fade-in delay-1">
+          <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=500&auto=format&fit=crop&q=80" alt="Maison restaurant interior">
+          <div class="about__img-caption">Our kitchen, open nightly</div>
+        </div>
+      </div>
+      <div class="about__text">
+        <p class="section__eyebrow fade-in">Our Story</p>
+        <h2 class="section__title fade-in delay-1">A kitchen born<br><em>from tradition</em></h2>
+        <p class="about__body fade-in delay-2">Maison was built on a simple conviction: that food prepared with genuine care changes how people feel about each other. Our chef-founders spent years studying under European masters before returning home to create something deeply rooted, unmistakably local.</p>
+        <p class="about__body fade-in delay-3">Every dish on our menu draws from the surrounding land. We change with the seasons, we credit our farmers by name, and we believe a great meal should feel like a conversation — unhurried, honest, and worth remembering.</p>
+        <div class="about__pillars fade-in delay-4">
+          <div class="about__pillar">
+            <span class="about__pillar-num">01</span>
+            <span class="about__pillar-label">Local Sourcing</span>
+          </div>
+          <div class="about__pillar">
+            <span class="about__pillar-num">02</span>
+            <span class="about__pillar-label">Seasonal Menus</span>
+          </div>
+          <div class="about__pillar">
+            <span class="about__pillar-num">03</span>
+            <span class="about__pillar-label">Craft Kitchen</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU HIGHLIGHTS -->
+  <section class="menu section" id="menu">
+    <div class="menu__header">
+      <p class="section__eyebrow fade-in">What We Serve</p>
+      <h2 class="section__title fade-in delay-1">Seasonal Highlights</h2>
+      <p class="menu__intro fade-in delay-2">A curated selection from our current tasting menu. Every dish is available for dine-in only — we don't believe great food travels well.</p>
+    </div>
+
+    <div class="menu__filters fade-in delay-3">
+      <button class="menu__filter active" data-cat="all">All</button>
+      <button class="menu__filter" data-cat="starters">Starters</button>
+      <button class="menu__filter" data-cat="mains">Mains</button>
+      <button class="menu__filter" data-cat="desserts">Desserts</button>
+    </div>
+
+    <div class="menu__grid" id="menuGrid">
+      <!-- Starters -->
+      <article class="menu-card fade-in" data-cat="starters">
+        <div class="menu-card__img-wrap">
+          <img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=600&auto=format&fit=crop&q=80" alt="Smoked Aubergine Dip">
+        </div>
+        <div class="menu-card__body">
+          <div class="menu-card__top">
+            <h3>Smoked Aubergine</h3>
+            <span class="menu-card__price">90 ETB</span>
+          </div>
+          <p>Wood-smoked aubergine, pomegranate molasses, toasted pine nuts, herb oil</p>
+          <span class="menu-card__tag">Vegan</span>
+        </div>
+      </article>
+
+      <article class="menu-card fade-in delay-1" data-cat="starters">
+        <div class="menu-card__img-wrap">
+          <img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=600&auto=format&fit=crop&q=80" alt="Garden Herb Soup">
+        </div>
+        <div class="menu-card__body">
+          <div class="menu-card__top">
+            <h3>Garden Herb Soup</h3>
+            <span class="menu-card__price">95 ETB</span>
+          </div>
+          <p>Seasonal herb broth, whipped cream, chive oil, sourdough croutons</p>
+          <span class="menu-card__tag">Vegetarian</span>
+        </div>
+      </article>
+
+      <article class="menu-card fade-in delay-2" data-cat="starters">
+        <div class="menu-card__img-wrap">
+          <img src="https://images.unsplash.com/photo-1518779578993-ec3579fee39f?w=600&auto=format&fit=crop&q=80" alt="Roasted Beetroot Salad">
+        </div>
+        <div class="menu-card__body">
+          <div class="menu-card__top">
+            <h3>Roasted Beetroot</h3>
+            <span class="menu-card__price">110 ETB</span>
+          </div>
+          <p>Three varieties of roasted beet, goat cheese mousse, walnut crumble, balsamic glaze</p>
+          <span class="menu-card__tag">Gluten Free</span>
+        </div>
+      </article>
+
+      <!-- Mains -->
+      <article class="menu-card fade-in" data-cat="mains">
+        <div class="menu-card__img-wrap">
+          <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600&auto=format&fit=crop&q=80" alt="Braised Lamb Shank">
+          <span class="menu-card__featured">Chef's Choice</span>
+        </div>
+        <div class="menu-card__body">
+          <div class="menu-card__top">
+            <h3>Braised Lamb Shank</h3>
+            <span class="menu-card__price">195 ETB</span>
+          </div>
+          <p>12-hour braised highland lamb, saffron jus, roasted garlic purée, seasonal greens</p>
+        </div>
+      </article>
+
+      <article class="menu-card fade-in delay-1" data-cat="mains">
+        <div class="menu-card__img-wrap">
+          <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600&auto=format&fit=crop&q=80" alt="Truffle Risotto">
+        </div>
+        <div class="menu-card__body">
+          <div class="menu-card__top">
+            <h3>Truffle Risotto</h3>
+            <span class="menu-card__price">170 ETB</span>
+          </div>
+          <p>Arborio rice, black truffle shavings, aged parmesan, white wine reduction, micro herbs</p>
+          <span class="menu-card__tag">Vegetarian</span>
+        </div>
+      </article>
+
+      <article class="menu-card fade-in delay-2" data-cat="mains">
+        <div class="menu-card__img-wrap">
+          <img src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=600&auto=format&fit=crop&q=80" alt="Slow-cooked Tilapia">
+        </div>
+        <div class="menu-card__body">
+          <div class="menu-card__top">
+            <h3>Slow-cooked Tilapia</h3>
+            <span class="menu-card__price">185 ETB</span>
+          </div>
+          <p>Lake Tana tilapia, lemon-butter beurre blanc, capers, fennel salad, crisp skin</p>
+        </div>
+      </article>
+
+      <!-- Desserts -->
+      <article class="menu-card fade-in" data-cat="desserts">
+        <div class="menu-card__img-wrap">
+          <img src="https://images.unsplash.com/photo-1541783245831-57d6fb0926d3?w=600&auto=format&fit=crop&q=80" alt="Dark Chocolate Fondant">
+        </div>
+        <div class="menu-card__body">
+          <div class="menu-card__top">
+            <h3>Chocolate Fondant</h3>
+            <span class="menu-card__price">130 ETB</span>
+          </div>
+          <p>Valrhona dark chocolate, molten centre, vanilla bean ice cream, salted caramel</p>
+        </div>
+      </article>
+
+      <article class="menu-card fade-in delay-1" data-cat="desserts">
+        <div class="menu-card__img-wrap">
+          <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=600&auto=format&fit=crop&q=80" alt="Honey Lavender Panna Cotta">
+        </div>
+        <div class="menu-card__body">
+          <div class="menu-card__top">
+            <h3>Honey Lavender Panna Cotta</h3>
+            <span class="menu-card__price">125 ETB</span>
+          </div>
+          <p>Set cream, Yirgacheffe honey, dried lavender, almond tuile, berry compote</p>
+          <span class="menu-card__tag">Gluten Free</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- SPECIAL OFFER / TASTING MENU -->
+  <section class="offer section">
+    <div class="offer__inner">
+      <div class="offer__text fade-in">
+        <p class="section__eyebrow section__eyebrow--light">Limited Evenings</p>
+        <h2 class="section__title section__title--light">The Chef's Table<br><em>Experience</em></h2>
+        <p class="offer__body">Six courses. One long table. An evening spent shoulder-to-shoulder with the kitchen. Every Tuesday and Thursday, we open eight seats to guests who want to see exactly how we cook.</p>
+        <ul class="offer__list">
+          <li>Six curated courses with paired beverages</li>
+          <li>Chef's commentary on each dish</li>
+          <li>Open kitchen viewing throughout</li>
+          <li>Exclusive seasonal ingredients</li>
+        </ul>
+        <a href="#reserve" class="btn btn--primary">Book the Chef's Table</a>
+        <p class="offer__note">450 ETB per person · Tuesdays & Thursdays only</p>
+      </div>
+      <div class="offer__img fade-in delay-2">
+        <img src="https://images.unsplash.com/photo-1600891964092-4316c288032e?w=700&auto=format&fit=crop&q=80" alt="Chef's table at Maison">
+        <div class="offer__img-border"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="gallery section" id="gallery">
+    <div class="gallery__header fade-in">
+      <p class="section__eyebrow">Inside Maison</p>
+      <h2 class="section__title">An Evening in<br><em>Pictures</em></h2>
+    </div>
+    <div class="gallery__mosaic fade-in delay-1">
+      <div class="gallery__item gallery__item--tall">
+        <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=600&auto=format&fit=crop&q=80" alt="Maison dining room">
+      </div>
+      <div class="gallery__item">
+        <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&auto=format&fit=crop&q=80" alt="Plated starter at Maison">
+      </div>
+      <div class="gallery__item">
+        <img src="https://images.unsplash.com/photo-1603360946369-dc9bb6258143?w=600&auto=format&fit=crop&q=80" alt="Cocktails at Maison bar">
+      </div>
+      <div class="gallery__item gallery__item--wide">
+        <img src="https://images.unsplash.com/photo-1544148103-0773bf10d330?w=900&auto=format&fit=crop&q=80" alt="Maison kitchen team">
+      </div>
+      <div class="gallery__item">
+        <img src="https://images.unsplash.com/photo-1587314168485-3236d6710814?w=600&auto=format&fit=crop&q=80" alt="Dessert plating">
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials section">
+    <div class="testimonials__header fade-in">
+      <p class="section__eyebrow">Guest Words</p>
+      <h2 class="section__title">What People<br><em>Remember</em></h2>
+    </div>
+    <div class="testimonials__grid">
+      <blockquote class="testimonial fade-in">
+        <p>"The lamb shank alone is worth crossing the city for. But it's the attention — the way the staff make you feel genuinely seen — that keeps us coming back every month."</p>
+        <footer>
+          <strong>Tigist A.</strong>
+          <span>Regular guest since 2021</span>
+        </footer>
+      </blockquote>
+      <blockquote class="testimonial fade-in delay-1">
+        <p>"I've eaten at restaurants across Europe and nothing has come close to the Chef's Table experience here. The conversation, the food, the intimacy — it's extraordinary."</p>
+        <footer>
+          <strong>Samuel W.</strong>
+          <span>International traveller</span>
+        </footer>
+      </blockquote>
+      <blockquote class="testimonial fade-in delay-2">
+        <p>"Every dish tells you exactly where it came from. You can taste the intention. Maison has set a new standard for what dining in this city means."</p>
+        <footer>
+          <strong>Meron K.</strong>
+          <span>Food writer</span>
+        </footer>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- RESERVATION -->
+  <section class="reserve section" id="reserve">
+    <div class="reserve__inner">
+      <div class="reserve__info fade-in">
+        <p class="section__eyebrow">Book a Table</p>
+        <h2 class="section__title">Join Us for<br><em>an Evening</em></h2>
+        <div class="reserve__hours">
+          <div class="reserve__hours-row">
+            <span>Tuesday – Friday</span>
+            <span>6:00 PM – 10:30 PM</span>
+          </div>
+          <div class="reserve__hours-row">
+            <span>Saturday – Sunday</span>
+            <span>12:00 PM – 11:00 PM</span>
+          </div>
+          <div class="reserve__hours-row reserve__hours-row--closed">
+            <span>Monday</span>
+            <span>Closed</span>
+          </div>
+        </div>
+        <div class="reserve__contact-links">
+          <a href="tel:+251911000000" class="reserve__contact-link">+251 911 000 000</a>
+          <a href="mailto:hello@maisonaa.com" class="reserve__contact-link">hello@maisonaa.com</a>
+        </div>
+      </div>
+      <form class="reserve__form fade-in delay-2" id="reserveForm" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fname">First Name</label>
+            <input type="text" id="fname" name="fname" placeholder="Tigist" required>
+          </div>
+          <div class="form-group">
+            <label for="lname">Last Name</label>
+            <input type="text" id="lname" name="lname" placeholder="Abebe" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" required>
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone</label>
+            <input type="tel" id="phone" name="phone" placeholder="+251 9XX XXX XXX">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="date">Date</label>
+            <input type="date" id="date" name="date" required>
+          </div>
+          <div class="form-group">
+            <label for="time">Preferred Time</label>
+            <select id="time" name="time" required>
+              <option value="">Select time</option>
+              <option>6:00 PM</option>
+              <option>6:30 PM</option>
+              <option>7:00 PM</option>
+              <option>7:30 PM</option>
+              <option>8:00 PM</option>
+              <option>8:30 PM</option>
+              <option>9:00 PM</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="guests">Number of Guests</label>
+          <select id="guests" name="guests" required>
+            <option value="">Select guests</option>
+            <option>1 person</option>
+            <option>2 people</option>
+            <option>3 people</option>
+            <option>4 people</option>
+            <option>5 people</option>
+            <option>6 people</option>
+            <option>7+ people (large group)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="notes">Special Requests</label>
+          <textarea id="notes" name="notes" rows="3" placeholder="Dietary requirements, celebrations, accessibility needs..."></textarea>
+        </div>
+        <button type="submit" class="btn btn--primary btn--full">Confirm Reservation</button>
+        <div class="form__success" id="formSuccess">
+          <span>✦</span>
+          <p>Your reservation request has been sent. We'll confirm within 2 hours.</p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- CONTACT & LOCATION -->
+  <section class="contact section" id="contact">
+    <div class="contact__grid">
+      <div class="contact__info fade-in">
+        <p class="section__eyebrow">Find Us</p>
+        <h2 class="section__title">Come Visit<br><em>Maison</em></h2>
+        <address class="contact__address">
+          <p>Bole Road, Friendship Building 4th Floor</p>
+          <p>Addis Ababa, Ethiopia</p>
+        </address>
+        <div class="contact__socials">
+          <a href="#" class="contact__social" aria-label="Instagram">Instagram</a>
+          <a href="#" class="contact__social" aria-label="Facebook">Facebook</a>
+          <a href="#" class="contact__social" aria-label="TripAdvisor">TripAdvisor</a>
+        </div>
+      </div>
+      <div class="contact__map-placeholder fade-in delay-1">
+        <div class="contact__map">
+          <img src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=800&auto=format&fit=crop&q=80" alt="Location map area - Bole Road Addis Ababa">
+          <div class="contact__map-pin">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" fill="currentColor"/></svg>
+            <span>Maison</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="footer__brand">
+        <span class="footer__logo">Maison</span>
+        <p class="footer__tagline">Fine dining, grounded in place.</p>
+      </div>
+      <nav class="footer__nav" aria-label="Footer navigation">
+        <div class="footer__nav-col">
+          <h4>Restaurant</h4>
+          <a href="#about">About</a>
+          <a href="#menu">Menu</a>
+          <a href="#gallery">Gallery</a>
+        </div>
+        <div class="footer__nav-col">
+          <h4>Visit</h4>
+          <a href="#reserve">Reservations</a>
+          <a href="#contact">Location</a>
+          <a href="#contact">Hours</a>
+        </div>
+        <div class="footer__nav-col">
+          <h4>Follow</h4>
+          <a href="#">Instagram</a>
+          <a href="#">Facebook</a>
+          <a href="#">TripAdvisor</a>
+        </div>
+      </nav>
+    </div>
+    <div class="footer__bottom">
+      <p>© 2025 Maison Restaurant. All rights reserved.</p>
+      <p>Bole Road, Addis Ababa · hello@maisonaa.com</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
